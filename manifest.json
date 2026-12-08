@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Bot Match Engine Tester",
+  "version": "2.0",
+  "description": "Shows Stockfish's best move in chess.com computer games so you can test its strength against the bots.",
+  "permissions": ["offscreen"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["https://www.chess.com/*"], "js": ["page.js"], "world": "MAIN", "run_at": "document_idle" },
+    { "matches": ["https://www.chess.com/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ]
+}
